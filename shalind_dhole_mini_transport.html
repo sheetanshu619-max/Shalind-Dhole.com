@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalind Dhole Mini Transport</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --white: #f5f0e8;
+    --orange: #e8520a;
+    --orange-dark: #b83d06;
+    --gray: #1a1a1a;
+    --gray-mid: #2e2e2e;
+    --text-muted: #888;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,82,10,0.15);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--orange-dark); color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(232,82,10,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2.5rem; height: 1px;
+    background: var(--orange);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  h1 .accent { color: var(--orange); }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    border: none;
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(245,240,232,0.25);
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* hero visual side */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .truck-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+  }
+  .truck-bg-ring {
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,82,10,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 20s linear infinite;
+  }
+  .truck-bg-ring2 {
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232,82,10,0.1);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 14s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .truck-svg {
+    position: relative; z-index: 2;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* hero stats */
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 4rem;
+    display: flex; gap: 3rem;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--gray-mid);
+    border-bottom: 1px solid var(--gray-mid);
+    background: var(--gray);
+    padding: 1rem 0;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--gray); }
+  .services-header { max-width: 500px; margin-bottom: 3.5rem; }
+  .services-header p { color: rgba(245,240,232,0.6); font-size: 0.95rem; margin-top: 1rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--gray-mid);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover { border-color: rgba(232,82,10,0.3); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.7rem;
+    text-transform: uppercase;
+  }
+  .service-card p { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.7; }
+
+  /* ── WHY US ── */
+  #why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .why-left .section-eyebrow { margin-bottom: 0.8rem; }
+  .why-left p { color: rgba(245,240,232,0.6); margin-top: 1rem; margin-bottom: 2rem; line-height: 1.8; }
+  .features-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--gray);
+    border: 1px solid var(--gray-mid);
+    border-radius: 2px;
+    transition: border-color 0.25s;
+  }
+  .feature-item:hover { border-color: rgba(232,82,10,0.35); }
+  .feature-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .feature-item strong { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 2px; }
+  .feature-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* right side big number */
+  .why-right {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .big-stat {
+    padding: 2.5rem;
+    border: 1px solid var(--gray-mid);
+    border-radius: 2px;
+    background: var(--gray);
+    text-align: center;
+  }
+  .big-stat .num {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .big-stat .lbl {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+  .big-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  /* ── COVERAGE ── */
+  #coverage { background: var(--gray); }
+  .coverage-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .coverage-list { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .coverage-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+  .coverage-row:first-child { border-top: 1px solid var(--gray-mid); }
+  .coverage-city { font-size: 0.9rem; font-weight: 400; }
+  .coverage-badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .badge-active { background: rgba(232,82,10,0.15); color: var(--orange); }
+  .badge-soon { background: var(--gray-mid); color: var(--text-muted); }
+
+  .coverage-right p { color: rgba(245,240,232,0.6); margin-top: 1rem; margin-bottom: 2rem; line-height: 1.8; }
+  .contact-box {
+    background: var(--orange);
+    padding: 2rem 2.5rem;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+  .contact-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .contact-detail {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.85);
+  }
+  .contact-detail strong { color: var(--white); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {}
+  .test-header { max-width: 500px; margin-bottom: 3rem; }
+  .test-header p { color: rgba(245,240,232,0.6); margin-top: 0.8rem; }
+  .test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .test-card {
+    background: var(--gray);
+    border: 1px solid var(--gray-mid);
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+  }
+  .test-quote-mark {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--orange);
+    line-height: 0.6;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.5;
+  }
+  .test-card p {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .test-author { display: flex; align-items: center; gap: 0.8rem; }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+  }
+  .test-name { font-size: 0.85rem; font-weight: 500; }
+  .test-role { font-size: 0.75rem; color: var(--text-muted); }
+  .stars { color: var(--orange); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.8rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--gray-mid);
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand .logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .footer-brand .logo span { color: var(--orange); }
+  .footer-brand p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; max-width: 260px; }
+  footer h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  footer ul a { font-size: 0.82rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  footer ul a:hover { color: var(--orange); }
+  .footer-bottom {
+    background: #080808;
+    border-top: 1px solid var(--gray-mid);
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 5rem; }
+    .hero-visual { display: none; }
+    .hero-stats { position: relative; bottom: auto; left: auto; margin-top: 2.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    #why, .coverage-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .test-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1rem 1.5rem; }
+    .big-stat-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>S</span>HALIND DHOLE</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#coverage" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pune's Trusted Transport Partner</div>
+    <h1>
+      Shalind Dhole<br>
+      <span class="accent">Mini</span><br>
+      Transport
+    </h1>
+    <p class="hero-sub">
+      Fast, reliable mini transport solutions across Pune and nearby regions. Household shifting, goods delivery, and commercial logistics — done right, on time.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+91XXXXXXXXXX" class="btn-primary">Call Us Now</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="truck-wrap">
+      <div class="truck-bg-ring"></div>
+      <div class="truck-bg-ring2"></div>
+      <!-- SVG Truck Illustration -->
+      <svg class="truck-svg" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <!-- Road -->
+        <rect x="0" y="230" width="480" height="8" fill="#1a1a1a" rx="2"/>
+        <rect x="60" y="232" width="60" height="3" fill="#e8520a" rx="1" opacity="0.6"/>
+        <rect x="200" y="232" width="60" height="3" fill="#e8520a" rx="1" opacity="0.6"/>
+        <rect x="340" y="232" width="60" height="3" fill="#e8520a" rx="1" opacity="0.6"/>
+
+        <!-- Truck body (cargo) -->
+        <rect x="40" y="120" width="260" height="110" rx="4" fill="#2e2e2e" stroke="#3d3d3d" stroke-width="1.5"/>
+        <!-- Cargo stripe -->
+        <rect x="40" y="120" width="260" height="12" rx="2" fill="#e8520a"/>
+
+        <!-- Cab -->
+        <rect x="300" y="140" width="120" height="90" rx="6" fill="#e8520a"/>
+        <!-- Cab dark top -->
+        <rect x="300" y="140" width="120" height="40" rx="4" fill="#b83d06"/>
+        <!-- Windshield -->
+        <rect x="310" y="148" width="90" height="28" rx="3" fill="#1a1a1a" opacity="0.8"/>
+        <!-- Windshield glare -->
+        <rect x="316" y="152" width="30" height="6" rx="2" fill="rgba(245,240,232,0.12)"/>
+
+        <!-- Door window -->
+        <rect x="312" y="186" width="45" height="30" rx="3" fill="#1a1a1a" opacity="0.6"/>
+        <!-- Door handle -->
+        <rect x="355" y="198" width="12" height="3" rx="1" fill="#f5f0e8" opacity="0.4"/>
+
+        <!-- Cargo door lines -->
+        <line x1="170" y1="132" x2="170" y2="230" stroke="#3d3d3d" stroke-width="1.5"/>
+        <line x1="40" y1="175" x2="300" y2="175" stroke="#3d3d3d" stroke-width="1"/>
+
+        <!-- Company name on cargo -->
+        <text x="155" y="165" font-family="'Bebas Neue',sans-serif" font-size="14" fill="#f5f0e8" text-anchor="middle" letter-spacing="1">SHALIND DHOLE</text>
+        <text x="155" y="182" font-family="'Bebas Neue',sans-serif" font-size="10" fill="#e8520a" text-anchor="middle" letter-spacing="2">MINI TRANSPORT</text>
+
+        <!-- Front bumper -->
+        <rect x="416" y="210" width="28" height="18" rx="3" fill="#1a1a1a"/>
+        <!-- Headlight -->
+        <rect x="408" y="170" width="10" height="14" rx="2" fill="#ffd700" opacity="0.9"/>
+        <rect x="406" y="172" width="5" height="10" rx="1" fill="#fff" opacity="0.3"/>
+
+        <!-- Exhaust -->
+        <rect x="420" y="150" width="5" height="20" rx="2" fill="#1a1a1a"/>
+        <ellipse cx="422" cy="148" rx="5" ry="4" fill="#333"/>
+
+        <!-- Wheels -->
+        <!-- Rear axle left -->
+        <circle cx="110" cy="238" r="24" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="2"/>
+        <circle cx="110" cy="238" r="14" fill="#2e2e2e"/>
+        <circle cx="110" cy="238" r="6" fill="#e8520a"/>
+        <!-- Rear axle right -->
+        <circle cx="200" cy="238" r="24" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="2"/>
+        <circle cx="200" cy="238" r="14" fill="#2e2e2e"/>
+        <circle cx="200" cy="238" r="6" fill="#e8520a"/>
+        <!-- Front wheel -->
+        <circle cx="380" cy="238" r="24" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="2"/>
+        <circle cx="380" cy="238" r="14" fill="#2e2e2e"/>
+        <circle cx="380" cy="238" r="6" fill="#e8520a"/>
+
+        <!-- Mud flaps -->
+        <rect x="88" y="224" width="6" height="18" rx="1" fill="#1a1a1a"/>
+        <rect x="178" y="224" width="6" height="18" rx="1" fill="#1a1a1a"/>
+
+        <!-- Speed lines -->
+        <line x1="0" y1="175" x2="30" y2="175" stroke="#e8520a" stroke-width="1.5" opacity="0.4"/>
+        <line x1="0" y1="190" x2="20" y2="190" stroke="#e8520a" stroke-width="1" opacity="0.25"/>
+        <line x1="0" y1="162" x2="15" y2="162" stroke="#e8520a" stroke-width="1" opacity="0.2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Deliveries Done</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>Household Shifting</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Goods Delivery</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Office Relocation</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Same Day Service</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pune & Nearby Areas</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Trusted & Reliable</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Household Shifting</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Goods Delivery</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Office Relocation</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Same Day Service</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pune & Nearby Areas</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Trusted & Reliable</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div class="section-eyebrow">What We Do</div>
+    <h2>Our Services</h2>
+    <p>End-to-end mini transport solutions tailored to your needs — from a single item to full household moves.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <span class="service-icon">🏠</span>
+      <h3>Household Shifting</h3>
+      <p>Complete home relocation services with careful packing, loading, and unloading. We treat your belongings like our own.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">📦</span>
+      <h3>Goods Delivery</h3>
+      <p>Fast and secure parcel and goods delivery across Pune. Small loads or full mini truck — we've got you covered.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🏢</span>
+      <h3>Office Relocation</h3>
+      <p>Minimal disruption office moves done efficiently. Furniture, electronics, and documents — safely transported.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🛵</span>
+      <h3>Express Delivery</h3>
+      <p>Urgent same-day delivery anywhere in Pune city. Book a slot and we'll be there within hours.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🏗️</span>
+      <h3>Construction Material</h3>
+      <p>Sand, bricks, tiles, and heavy material transport. Sturdy mini trucks built for tough loads.</p>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-icon">🤝</span>
+      <h3>Contract Transport</h3>
+      <p>Monthly or weekly contracts for businesses needing regular pickup and delivery runs across routes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="padding: 6rem 4rem;">
+  <div class="why-left fade-in">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2>Reliable. Fast.<br>Affordable.</h2>
+    <p>Shalind Dhole Mini Transport has been serving Pune's transport needs with dedication and honesty. We believe in straightforward pricing, careful handling, and punctual service.</p>
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <strong>On-Time Guarantee</strong>
+          <span>We respect your schedule. Late arrival means we make it right.</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <strong>Transparent Pricing</strong>
+          <span>No hidden charges. Fixed quotes before we start.</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <strong>Experienced Team</strong>
+          <span>8+ years of trusted service across Pune and nearby areas.</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <strong>Safe Handling</strong>
+          <span>Goods secured properly to prevent damage during transit.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="why-right fade-in">
+    <div class="big-stat">
+      <div class="num">98%</div>
+      <div class="lbl">Customer Satisfaction Rate</div>
+    </div>
+    <div class="big-stat-row">
+      <div class="big-stat">
+        <div class="num">500+</div>
+        <div class="lbl">Happy Clients</div>
+      </div>
+      <div class="big-stat">
+        <div class="num">8+</div>
+        <div class="lbl">Years Active</div>
+      </div>
+    </div>
+    <div class="big-stat">
+      <div class="num">0</div>
+      <div class="lbl">Damage Claims This Year</div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="coverage-inner">
+    <div class="coverage-left fade-in">
+      <div class="section-eyebrow">Service Areas</div>
+      <h2>Where We Operate</h2>
+      <div class="coverage-list">
+        <div class="coverage-row"><span class="coverage-city">Pune City</span><span class="coverage-badge badge-active">Active</span></div>
+        <div class="coverage-row"><span class="coverage-city">Pimpri-Chinchwad</span><span class="coverage-badge badge-active">Active</span></div>
+        <div class="coverage-row"><span class="coverage-city">Hinjewadi</span><span class="coverage-badge badge-active">Active</span></div>
+        <div class="coverage-row"><span class="coverage-city">Wakad</span><span class="coverage-badge badge-active">Active</span></div>
+        <div class="coverage-row"><span class="coverage-city">Lonavala</span><span class="coverage-badge badge-active">Active</span></div>
+        <div class="coverage-row"><span class="coverage-city">Nashik</span><span class="coverage-badge badge-soon">Coming Soon</span></div>
+        <div class="coverage-row"><span class="coverage-city">Mumbai</span><span class="coverage-badge badge-soon">Coming Soon</span></div>
+      </div>
+    </div>
+    <div class="coverage-right fade-in">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2>Book a Trip</h2>
+      <p>Call or WhatsApp us to get an instant quote. We respond within minutes and can arrange pickup on the same day.</p>
+      <div class="contact-box">
+        <h3>Contact Us</h3>
+        <div class="contact-detail">📞 <span><strong>+91 XXXXX XXXXX</strong></span></div>
+        <div class="contact-detail">💬 <span>WhatsApp Available</span></div>
+        <div class="contact-detail">📍 <span>Pune, Maharashtra</span></div>
+        <div class="contact-detail">🕐 <span>Available 24/7, 365 days</span></div>
+        <br>
+        <a href="tel:+91XXXXXXXXXX" class="btn-primary" style="width:100%;text-align:center;display:block;background:#0d0d0d;color:#f5f0e8;margin-top:0.5rem;">Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-header fade-in">
+    <div class="section-eyebrow">Reviews</div>
+    <h2>What People Say</h2>
+    <p>Real feedback from our customers across Pune.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card fade-in">
+      <span class="test-quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Shifted my entire 2BHK flat in one go. The team was careful with all my furniture and even helped arrange it in the new home. Very professional service.</p>
+      <div class="test-author">
+        <div class="test-avatar">RK</div>
+        <div><div class="test-name">Rahul Kulkarni</div><div class="test-role">Hinjewadi, Pune</div></div>
+      </div>
+    </div>
+    <div class="test-card fade-in">
+      <span class="test-quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Used their service for office relocation. Everything arrived on time and undamaged. Pricing was very fair and transparent. Will definitely use again.</p>
+      <div class="test-author">
+        <div class="test-avatar">SP</div>
+        <div><div class="test-name">Sneha Patil</div><div class="test-role">Kothrud, Pune</div></div>
+      </div>
+    </div>
+    <div class="test-card fade-in">
+      <span class="test-quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Same day delivery for my shop goods was done perfectly. Called in the morning and the truck was there by afternoon. Highly recommend Shalind bhai's service!</p>
+      <div class="test-author">
+        <div class="test-avatar">AM</div>
+        <div><div class="test-name">Amol More</div><div class="test-role">Pimpri, Pune</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo"><span>S</span>HALIND DHOLE</div>
+    <p>Pune's trusted mini transport partner. Reliable, affordable, and always on time. Serving Pune and nearby areas since 2016.</p>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="#services">Household Shifting</a></li>
+      <li><a href="#services">Goods Delivery</a></li>
+      <li><a href="#services">Office Relocation</a></li>
+      <li><a href="#services">Express Delivery</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Areas</h4>
+    <ul>
+      <li><a href="#coverage">Pune City</a></li>
+      <li><a href="#coverage">Pimpri-Chinchwad</a></li>
+      <li><a href="#coverage">Hinjewadi</a></li>
+      <li><a href="#coverage">Wakad</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+      <li><a href="#coverage">WhatsApp Us</a></li>
+      <li><a href="#coverage">Pune, Maharashtra</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Shalind Dhole Mini Transport. All rights reserved.</span>
+  <span>Pune, Maharashtra, India</span>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
